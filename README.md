@@ -24,6 +24,19 @@ More detail is documented here on
 The images are hosted with
 [ghcr within zk-org](https://github.com/orgs/zk-org/packages/container/zk-xcompile/versions).
 
+## i386 images
+
+The `linux-i386` and `alpine-i386` images are **cross-compile** images: they
+run a native 64-bit (amd64) Go toolchain and emit 32-bit i386 binaries via
+`GOARCH=386` (`gcc -m32` on glibc; `clang` against a 32-bit musl sysroot on
+musl, since Alpine's gcc has no -m32 multilib support).
+This avoids running 32-bit binaries under QEMU, which is slow and unreliable
+on CI runners.
+
+Because of this, these images have an **amd64** platform manifest — do not pass
+`--platform linux/386` when pulling or running them. The `arch=i386` label
+refers to the compile target, not the image platform.
+
 ## Releasing changes
 
 Clone this repo, make necessary changes, submit a PR.
