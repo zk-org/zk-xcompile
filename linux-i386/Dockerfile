@@ -1,19 +1,16 @@
-FROM --platform=linux/386 golang:1.26
+FROM --platform=linux/amd64 golang:1.26
 LABEL os=linux
 LABEL arch=i386
 
 ENV GOOS=linux
 ENV GOARCH=386
 ENV CGO_ENABLED=1
-ENV CC=gcc
+ENV CC="gcc -m32"
 ENV PATH="/go/bin/${GOOS}_${GOARCH}:${PATH}"
-ENV PKG_CONFIG_PATH=/usr/lib/i386-linux-gnu/pkgconfig
 
-RUN dpkg --add-architecture i386 \
- && apt update \
- && apt install -y --no-install-recommends \
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
         gcc-multilib \
+        libc6-dev-i386 \
         pkg-config \
-        libc6-dev \
-        linux-libc-dev:i386 \
  && rm -rf /var/lib/apt/lists/*
